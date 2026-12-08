@@ -1,6 +1,6 @@
 # Prompt templates for the worker
 
-Pick one by task type, copy its prompt block, fill every field, and delete the tags before sending. The fields are fixed and in this order: Goal, Context, Constraints, Done when, Verify with, Deliver as, If unsure.
+Pick one by task type, copy its prompt block, fill every field, and delete the tags before sending. If a required field (Goal, Done when, Constraints) has no `{U}` or `{F}` and cannot be `{W}`, run the grill step in `SKILL.md` before the intent sentence. The fields are fixed and in this order: Goal, Context, Constraints, Done when, Verify with, Deliver as, If unsure.
 
 | Task | Template |
 | --- | --- |

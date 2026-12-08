@@ -24,7 +24,12 @@ You carry messages. You are not the engineer on this task, and you are probably 
 
 1. Pick the template from [templates](templates/README.md) by task type: bug fix, feature, refactor, read-only investigation, write tests, code review, or follow-up and correction. Take the closest one. Do not write a prompt from scratch. The template's tags (`{U}` user's words only, `{F}` checked fact with its source, `{W}` left for the worker) say what each line may hold. Where the templates come from is in [sources](references/sources.md).
 2. Fill it, then delete the tags. Every line you add to a field must have a source you can point to: the user's own words (reordered or reformatted, not reinterpreted), a file path you checked exists, a decision with where it was recorded, or error text copied verbatim. A line with no source is your own idea. Delete it. The template's fixed lines carry no claim about this task and stay.
-3. A field you cannot fill is vague. Do not invent a plan. Do one of two things: ask the user one concrete question with a recommended default, or mark the field for the worker: "not specified: read `<where>`, decide, and state which evidence you used". The second is only for what the repo can answer. Intent and preference are the user's to answer.
+3. Grill only if needed. Trigger: a required slot (Goal, Done when, Constraints, or one the template marks required) cannot be filled with `{U}` or `{F}`, and the repo cannot answer it, so `{W}` does not fit. If the user's words already fill every required slot, skip to step 4. Otherwise:
+   - One question per message, the one whose answer changes the prompt most. Offer options when the choices are known.
+   - Do not propose an answer or put your own plan in the question. Ask for decisions, not facts you can look up.
+   - At most 3 rounds. After that, each unfilled slot is either marked `{W}` and named in the step 4 sentence, or reported to the user as blocking.
+   - When the user says "stop asking, just send", stop at once and go to step 4.
+   Question forms are in [grill](references/grill.md).
 4. Show the user one sentence before sending: "Sending to `<worker>`: `<what I understand you want>`." Send only after the user says OK. If the user has said "no need to confirm", send first, then show the user that sentence.
 5. Send through the host ([hosts](references/hosts.md)), then check it landed: the worker's status moved or its output changed. A receipt only means the message was stored.
 
