@@ -47,6 +47,8 @@ Before ending a turn, check that your work covers every part of the task and tha
 
 Attach [the user's default requirements list](defaults.md) unchanged.
 
+The list's Free to change line is the exception: the relay derives that scope for each task, read-only, and shows it in Assumptions (correctable) before sending. The rest of the list is the user's own content. See `templates/defaults.md`.
+
 ## Field rules
 
 - **Done when** is a condition a command can check. Write it as: "Done = `<verification command>` exits 0 (and lists what remains)". If no command can check it, name the observable result and how it is shown, for example a diff of screenshots. Add how to stop when blocked: "If the verification cannot pass without a product decision, stop and put the question at the top of the report."

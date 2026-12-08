@@ -6,7 +6,7 @@ Put it here or in a file the user names. If the user later wants it in the worke
 
 Keep ask-first entries few. Rules that make the worker ask before acting make it stop more often (OpenAI blog 2026-09, and the community warnings in the research notes).
 
-The block below is the draft from the research notes (§9.1). The user fills in or rewrites it. `{user fills in: ...}` is a placeholder for the user, not for the relay.
+The block below is the draft from the research notes (§9.1). Everything in it is content the user wrote in advance, except the Free to change line: that scope is derived by the relay for each task, as described below.
 
 ```text
 Default requirements (set by the user; apply to every task unless the task says otherwise)
@@ -22,8 +22,24 @@ Do not do unless the task asks:
 - Fixing unrelated problems found along the way. List them in the report.
 - Commits, pushes, deletes, migrations, or anything irreversible.
 
-Free to change: {user fills in: directories or modules}
+Free to change: {scope derived by the relay for this task}
 Stop only when: the done condition is met, the user stops you, or you are concretely blocked. When blocked, say what is left and what you need.
 ```
 
 Both halves matter. "Do by default" is the user's authorization for initiative. "Do not do" stops over-design. A task can override any line; when it does, the task's own line wins, and the confirmation sentence says so.
+
+## Free to change: derived per task
+
+The user does not fill this in. The relay derives it for each task, read-only:
+
+1. Search the repo and read the code to find the files or modules this task touches.
+2. Add their direct callers and the tests that cover them.
+3. Put the result in the Free to change line, and list it as one item in "Assumptions (correctable)" in the intent confirmation before sending. The user can correct it in one sentence. If they do not, it stands.
+
+If the scope cannot be found, for example because the task is exploratory, write:
+
+```text
+Free to change: the code this task involves, and its direct callers and tests.
+```
+
+The worker then works out the scope itself, and must list in its report which files it actually changed.
