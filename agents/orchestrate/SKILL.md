@@ -1,6 +1,6 @@
 ---
 name: orchestrate
-description: "Run when the user explicitly starts multi-agent coordination of a long or parallel goal: decide what to delegate, split the work, track task state, and integrate results. Independent of the agent runtime. Not for a task one agent can finish, and not for runtime commands, which belong to that runtime's own skill."
+description: "Run when the user explicitly starts multi-agent coordination of a long or parallel goal: decide what to delegate, split the work, track task state, and integrate results. Independent of the agent runtime. Not for a task one agent can finish, and not for runtime commands, which belong to that runtime's own skill. Not for passing messages between the user and a single worker (agent-relay)."
 license: MIT
 compatibility: Needs an agent runtime that can start other agents, such as Paseo, Orca, or built-in subagents.
 metadata:

@@ -25,6 +25,7 @@
 | [`eval-plan`](agents/eval-plan/) | 仅手动调用。预注册模型评测，先干跑和小样本试跑，批准后全量运行。 |
 | [`agent-brief`](agents/agent-brief/) | 把工作交给其他 agent 或新会话时使用。 |
 | [`agent-verify`](agents/agent-verify/) | agent 报告完成或疑似卡住时使用：按证据决定接受、重试或替换。 |
+| [`agent-relay`](agents/agent-relay/) | 你夹在用户和单个不与人沟通的编码 agent（Codex、OpenCode、Pi）之间时使用：按固定模板转发请求且每句加入的内容都要有来源，把回复翻成人话且不加自己的建议，并在自己的定时器上监工。不用于多 agent 编排（orchestrate）、独立交接说明（agent-brief）或验收报告（agent-verify）。 |
 | [`spec`](agents/spec/) | 仅手动调用。把已讨论清楚的内容整理成规格（目标、约束、不做什么、可验收检查），可选拆成票，写本地文件，只用于跨会话或派发的工作。不用于盘问未决问题（grill-me）或实现。 |
 | [`council`](agents/council/) | 仅手动调用。决策有多条可信路径时使用：怀疑者、务实者、批评者独立表态后汇总，防止锚定，先给证据不给结论。不用于代码审查、实现或答案明确的问题。 |
 | [`steward-board`](agents/steward-board/) | 仅手动调用。把一批 chronicle 事件和证据写成 `BOARD.md` 与项目日记录，保留批次、证据与缺口，最后推进消费水位；只读查询不改状态。不用于写日报周报或提炼项目经验。 |
@@ -130,6 +131,7 @@ This repository contains reusable Agent Skills for coding workflows, Git commits
 | [`eval-plan`](agents/eval-plan/) | Manual only. Preregister a model-backed eval, dry-run and pilot it, then approve the full run. |
 | [`agent-brief`](agents/agent-brief/) | Use when handing work to another agent or a fresh session. |
 | [`agent-verify`](agents/agent-verify/) | Use when an agent reports done or looks stalled: check against evidence, then accept, retry, or replace. |
+| [`agent-relay`](agents/agent-relay/) | Use when you sit between the user and one coding agent (Codex, OpenCode, Pi) that does not talk to people: forward requests through a fixed template with every added line sourced, translate replies without adding advice, and watch the worker on your own timer. Not for several workers (orchestrate), a standalone handoff (agent-brief), or accepting a report (agent-verify). |
 | [`spec`](agents/spec/) | Manual only. Turn what was already discussed into a specification (goal, constraints, out of scope, checkable acceptance), optionally split into tickets, written to local files, only for work crossing a session or delegated. Not for interviewing about open choices (grill-me) or implementing. |
 | [`council`](agents/council/) | Manual only. Use when a decision has several credible paths: get independent positions from a skeptic, a pragmatist, and a critic, then surface the disagreement instead of hiding it. Not for code review, implementation, or a question with one answer. |
 | [`steward-board`](agents/steward-board/) | Manual only. Turn a batch of chronicle events and evidence into `BOARD.md` and the project day records, keeping batch, evidence, and gap ids, then advance the watermark; a read-only query changes nothing. Not for daily or weekly reports or distilling practices. |
