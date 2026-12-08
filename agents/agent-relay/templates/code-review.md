@@ -2,11 +2,11 @@
 
 ```text
 Goal
-Review this change: {U: the user's description of what to review}
+Review this change: {U: rewrite of what the user wants reviewed}
 
 Context
 - The change: {F: base commit or branch and the head, from git, or the diff file path}
-- What it should do: {F: path of the spec or the message where the user stated it}   {U: the user's words}   (delete if none)
+- What it should do: {F: path of the spec or the message where the user stated it}   {U: rewrite of what the user said it should do}   (delete if none)
 - Repository rules that apply: {F: AGENTS.md or contributing doc path}   {W: otherwise find the repo's own conventions}
 
 Constraints

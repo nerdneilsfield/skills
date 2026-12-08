@@ -2,11 +2,11 @@
 
 ```text
 Goal
-Write tests for: {U: the user's description of what to cover}
+Write tests for: {U: rewrite of what the user wants covered}
 
 Context
 - Code under test: {F: file paths or symbols confirmed to exist}   {W: if the user named only a feature, find the code and list it in your report}
-- Behavior to pin down: {U: the user's words}   (delete if none)
+- Behavior to pin down: {U: rewrite of the behavior the user wants pinned down}   (delete if none)
 - Test conventions: {F: an existing test file or doc that sets them}   {W: otherwise find the repo's test layout, framework, and naming and follow them}
 
 Constraints
@@ -17,7 +17,7 @@ Constraints
 - Do not weaken, skip, or delete an existing test.
 
 Done when
-- {U: the user's own coverage target or list of cases}
+- {U: rewrite of the coverage target or cases the user gave}
 - Every new test passes on the current code.
 - Every new test fails when the behavior it covers is broken. Show how you checked.
 

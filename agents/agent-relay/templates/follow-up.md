@@ -4,12 +4,12 @@ Use this when the worker already has the task and the user adds to it, or the wo
 
 ```text
 Goal
-Still to do: {U: the user's words for what is wanted now}
+Still to do: {U: rewrite of what the user wants now}
 
 Context
-- The original task: {F: where it was sent, with the user's original words quoted}
+- The original task: {F: where it was sent, as it was sent}
 - What came back: {F: what you observed, such as the diff stat, a command's output verbatim, or the worker's own sentence quoted}
-- What is wrong or new: {U: the user's correction or addition, quoted}   {F: for a miss, the line of the original task it fails, quoted next to what was observed}
+- What is wrong or new: {U: rewrite of the user's correction or addition}   {F: for a miss, the line of the original task it fails, quoted next to what was observed}
 
 Constraints
 - {U: anything the user said to keep, drop, or avoid}
@@ -18,10 +18,10 @@ Constraints
 - Do not redo work that was correct.
 
 Done when
-- {U: the user's condition}   {F: otherwise the original task's done condition, quoted}
+- {U: rewrite of the condition the user gave}   {F: otherwise the original task's done condition}
 
 Verify with
-- {F: the original task's verify command, quoted}   {W: otherwise find it in AGENTS.md, README, or CI config}
+- {F: the original task's verify command}   {W: otherwise find it in AGENTS.md, README, or CI config}
 
 Deliver as
 A final message with: what changed in this turn; each command run with the last lines of its output; anything not run or not verified; assumptions made; open questions.

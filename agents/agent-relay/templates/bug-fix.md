@@ -2,11 +2,11 @@
 
 ```text
 Goal
-Fix this bug: {U: the user's description of the symptom and the expected behavior}
+Fix this bug: {U: rewrite of the symptom and the expected behavior the user described}
 
 Context
 - Error or output, verbatim: {F: pasted text and where it came from}   (delete this line if there is none)
-- How to reproduce: {U: the user's steps}   {W: if none were given, find or write the smallest reproduction before changing code}
+- How to reproduce: {U: rewrite of the reproduction steps the user gave}   {W: if none were given, find or write the smallest reproduction before changing code}
 - Where to look: {F: file paths confirmed to exist, each from the user or from a trace}   {W: find the rest; list the files you read in your report}
 - Earlier decisions that apply: {F: decision and where it was recorded}   (delete if none)
 
@@ -18,7 +18,7 @@ Constraints
 - Change only what the fix needs.
 
 Done when
-- {U: the user's own acceptance condition}
+- {U: rewrite of the acceptance condition the user gave}
 - The reproduction no longer fails, and a test that fails before the fix and passes after it covers the bug.
 
 Verify with

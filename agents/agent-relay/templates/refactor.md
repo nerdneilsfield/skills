@@ -2,11 +2,11 @@
 
 ```text
 Goal
-Restructure this without changing what it does: {U: the user's description of what to change and why}
+Restructure this without changing what it does: {U: rewrite of what the user wants changed and why}
 
 Context
 - Code in scope: {F: file paths or symbols confirmed to exist}   {W: if the user named only an area, find its boundaries and list them in your report}
-- The reason or pain point: {U: the user's words}   (delete if none)
+- The reason or pain point: {U: rewrite of the reason or pain point the user gave}   (delete if none)
 - Earlier decisions that apply: {F: decision and where it was recorded}   (delete if none)
 
 Constraints
@@ -17,7 +17,7 @@ Constraints
 - Keep the change reviewable: if it grows past the stated scope, stop at a working state and report.
 
 Done when
-- {U: the user's own end state}
+- {U: rewrite of the end state the user gave}
 - The checks below pass after the change exactly as they did before it.
 
 Verify with

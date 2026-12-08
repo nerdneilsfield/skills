@@ -2,7 +2,7 @@
 
 ```text
 Goal
-Find out: {U: the user's question, as they asked it}
+Find out: {U: rewrite of the user's question as a precise question}
 
 Context
 - What is already known: {F: facts with where they came from, such as error text copied verbatim or a recorded decision}   (delete if none)

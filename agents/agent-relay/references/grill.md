@@ -8,7 +8,7 @@ Rank unfilled required slots: Goal first, then Done when, then Constraints, then
 
 ## Forms
 
-- Options known: `For Done when: which counts as finished? (a) <option from the user's words> (b) <option> (c) something else`
+- Options known: `For Done when: which counts as finished? (a) <option the user gave, restated> (b) <option> (c) something else`
 - Options unknown: `For Goal: what should be different when this is done?`
 - Scope: `Constraints: may it change <path the user named>, or only <other path>?`
 
@@ -19,7 +19,7 @@ Each option must come from the user's words, the template, or the repo. No optio
 - Ask two things in one message.
 - Ask what a file, command, or log can answer. Read it instead.
 - Ask about future or hypothetical needs.
-- Rephrase the user's answer. It goes into the slot as `{U}`.
+- Copy the user's answer into the prompt as it was said. Keep their answer on your side and put a `{U}` rewrite of it in the slot.
 
 ## After 3 rounds, or on "stop asking"
 

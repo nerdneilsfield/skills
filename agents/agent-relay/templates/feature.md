@@ -2,11 +2,11 @@
 
 ```text
 Goal
-Add this: {U: the user's description of the behavior wanted}
+Add this: {U: rewrite of the behavior the user wants}
 
 Context
 - Requirement or spec: {F: path of the spec or the message where the user stated it}   (delete if none)
-- An existing example to follow: {U: the user's pointer, if any}   {W: otherwise find the closest existing implementation in the repo, follow its pattern, and name it in your report}
+- An existing example to follow: {U: rewrite of the example the user pointed to, if any}   {W: otherwise find the closest existing implementation in the repo, follow its pattern, and name it in your report}
 - Where it likely lives: {F: file paths confirmed to exist}   {W: find the rest; list the files you read}
 - Earlier decisions that apply: {F: decision and where it was recorded}   (delete if none)
 
@@ -18,7 +18,7 @@ Constraints
 - Match the existing code style and structure.
 
 Done when
-- {U: the user's acceptance behaviors, one per line}
+- {U: rewrite of the acceptance behaviors the user gave, one per line}
 - Each behavior above is covered by a test or by a command whose output shows it.
 
 Verify with

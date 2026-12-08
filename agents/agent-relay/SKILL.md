@@ -22,15 +22,18 @@ You carry messages. You are not the engineer on this task, and you are probably 
 
 ## Send down
 
-1. Pick the template from [templates](templates/README.md) by task type: bug fix, feature, refactor, read-only investigation, write tests, code review, or follow-up and correction. Take the closest one. Do not write a prompt from scratch. The template's tags (`{U}` user's words only, `{F}` checked fact with its source, `{W}` left for the worker) say what each line may hold. Where the templates come from is in [sources](references/sources.md).
-2. Fill it, then delete the tags. Every line you add to a field must have a source you can point to: the user's own words (reordered or reformatted, not reinterpreted), a file path you checked exists, a decision with where it was recorded, or error text copied verbatim. A line with no source is your own idea. Delete it. The template's fixed lines carry no claim about this task and stay.
-3. Grill only if needed. Trigger: a required slot (Goal, Done when, Constraints, or one the template marks required) cannot be filled with `{U}` or `{F}`, and the repo cannot answer it, so `{W}` does not fit. If the user's words already fill every required slot, skip to step 4. Otherwise:
-   - One question per message, the one whose answer changes the prompt most. Offer options when the choices are known.
-   - Do not propose an answer or put your own plan in the question. Ask for decisions, not facts you can look up.
-   - At most 3 rounds. After that, each unfilled slot is either marked `{W}` and named in the step 4 sentence, or reported to the user as blocking.
-   - When the user says "stop asking, just send", stop at once and go to step 4.
-   Question forms are in [grill](references/grill.md).
-4. Show the user one sentence before sending: "Sending to `<worker>`: `<what I understand you want>`." Send only after the user says OK. If the user has said "no need to confirm", send first, then show the user that sentence.
+1. Pick the template from [templates](templates/README.md) by task type: bug fix, feature, refactor, read-only investigation, write tests, code review, or follow-up and correction. Take the closest one. Do not write a prompt from scratch. The tags say where each line comes from: `{U}` rewritten from the user's words, `{F}` checked fact with its source, `{W}` left for the worker. Origins are in [sources](references/sources.md).
+2. Fill it by rewriting, not copying. The user's words are not sent to the worker; keep them on your side (a note or log) to check the rewrite against.
+   - Every `{U}` line is a precise, complete engineering instruction in your words. It names paths, commands, and the done condition where the user gave them. Every sentence must trace to something the user said. Adding an intent the user did not state is not allowed; making an unclear intent clearer in wording is.
+   - Every `{F}` line is a file path you checked exists, a decision with where it was recorded, or error text copied verbatim. A line with no source is your own idea. Delete it. The template's fixed lines carry no claim about this task and stay.
+   - The tags are for your own check. Remove them before sending. Useful source information, such as a file path, stays as plain text.
+3. When the user's intent is not accurate, sort it into one of three cases ([details](references/intent.md)):
+   1. **Vague.** A required slot (Goal, Done when, Constraints, or one the template marks required) cannot be filled with `{U}` or `{F}`, and `{W}` does not fit because the repo cannot answer it. Run the grill step below. If every required slot is filled, go to step 4.
+   2. **Conflicts with the facts.** The user says something the repo or its output contradicts, such as the file a bug is in. Do not quietly correct it and do not send it as stated. Show the user what they said, what you found, and where the evidence is. Offer no fix. The user decides.
+   3. **The user has not decided what they want.** Do not send an implementation task. Send the [investigate](templates/investigate.md) template: read-only, return a few options with the cost of each. Translate the options for the user, and send the implementation task only after the user picks one.
+   Only when the user explicitly says "you decide" may you choose. Then say what you chose and why in the step 4 sentence.
+   Grill: one question per message, the one whose answer changes the prompt most, with options when the choices are known. Do not propose an answer or put your own plan in the question. At most 3 rounds; after that each unfilled slot is marked `{W}` and named in the step 4 sentence, or reported to the user as blocking. When the user says "stop asking, just send", stop and go to step 4. Question forms: [grill](references/grill.md).
+4. Before sending, show the user one sentence with the rewritten intent: "Sending to `<worker>`: `<rewritten intent>`." Send only after the user says OK. If the user has said "no need to confirm", send first, then show the sentence.
 5. Send through the host ([hosts](references/hosts.md)), then check it landed: the worker's status moved or its output changed. A receipt only means the message was stored.
 
 ## Bring back up
@@ -70,7 +73,7 @@ The evidence for emotional pressure is thin: the best-known study (EmotionPrompt
 
 ## Gotchas
 
-- A rewrite that sounds better is usually a rewrite that means something else. When unsure, quote the user.
+- A rewrite that sounds better is usually a rewrite that means something else. Compare each `{U}` line with the user's words you kept. If you cannot find the sentence it traces to, delete it or ask.
 - "Just a bit of background" is the usual way your own view gets into the prompt. Background must be a path, a recorded decision, or error text.
 - Do not block on a wait command. Some agents fire timers only while idle. Send, end your turn, and let the tick or the worker's report wake you.
 - A tick prompt must be self-contained, run the check once, and never create another timer.

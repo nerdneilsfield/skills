@@ -12,11 +12,11 @@ State what the worker is doing, with the count, and demand a concrete output.
 
 - `That is {n} turns of {explaining / planning / re-reading}. No file has changed since {time}. Your next output is a diff or the output of {command}. Nothing else.`
 - `You {proposed the same change / ran the same command} {n} times and reverted it each time. Apply it once and show me the diff.`
-- `The task was "{user's words}". The last {n} replies do not contain a change. Make the change now.`
+- `The task was "{the instruction sent to you}". The last {n} replies do not contain a change. Make the change now.`
 
 ## Level 2: narrow it and close the exit
 
-Cut the scope to one step. Remove the excuse it is using. Forbid more analysis. Every constraint here must come from the user's words or the repo, not from you.
+Cut the scope to one step. Remove the excuse it is using. Forbid more analysis. Every constraint here must be traceable to the user or the repo, not from you.
 
 - `Stop analysing. One step only: {the smallest concrete step from the original task}. Edit {file} and run {command}. Report the output.`
 - `Backward compatibility is out of scope. {Only if the user said so}. Do not raise it again. Make the change.`
