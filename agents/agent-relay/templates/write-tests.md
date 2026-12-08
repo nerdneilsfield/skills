@@ -20,6 +20,7 @@ Done when
 - {U: rewrite of the coverage target or cases the user gave}
 - Every new test passes on the current code.
 - Every new test fails when the behavior it covers is broken. Show how you checked.
+- Blocked: if the done condition cannot be met without a product decision, stop and put the question at the top of your report.
 
 Verify with
 - {F: test command and the file it came from}   {W: otherwise find it in AGENTS.md, README, or CI config}

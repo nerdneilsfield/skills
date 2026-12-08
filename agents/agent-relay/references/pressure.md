@@ -25,7 +25,7 @@ Cut the scope to one step. Remove the excuse it is using. Forbid more analysis. 
 
 ## Level 3: emotional pressure
 
-The user asked for this level. It is the last one before stopping. Pick the line that matches the pattern, or use the user's own lines below.
+The user asked for this level. It is the last one before stopping. A level 3 message is followed at once by one concrete delivery requirement: what to deliver next, such as "first write one line of diagnosis, then deliver the diff for <file>" or "then give the fidelity list". The pressure is the trigger, not the deliverable. Pick the line that matches the pattern, or use the user's own lines below.
 
 - Sarcasm: `Impressive. {n} turns, and the only thing that has changed is the length of your explanations. Edit the file.`
 - Sarcasm: `A summary of the risks is not a deliverable. I have read the risks. Where is the diff?`
@@ -52,4 +52,6 @@ If level 3 does not change the diff, stop sending. Report to the user: the patte
 
 - EmotionPrompt (Li et al., 2023, https://arxiv.org/abs/2307.11760) reported gains from emotional stimuli on Flan-T5, Vicuna, Llama 2, BLOOM, ChatGPT, and GPT-4. It did not test current coding agents on stalled multi-turn work, so it does not show that these lines work here.
 - Anthropic's Claude Code best practices say that telling the model to keep going or not be lazy is more likely to cause over-work than fix a stall, and that a check to pass is what works (https://code.claude.com/docs/en/best-practices). That is a statement about Claude, not Codex, and the user's experience with Codex differs.
+- Y.Lab3 independent A/B (2026-03-18, n=3, https://blog.ylab3.com/i-ab-tested-pua-plugin): in a misleading-error scenario, pressure alone solved 0 of 3, and pressure plus "first write one line of structured diagnosis" solved 2 of 3. The sample is very small. That is the basis for requiring a concrete delivery requirement right after a level 3 message.
+- tanweai/pua's Astra compatibility note (2026-09-09, https://github.com/tanweai/pua/blob/main/docs/MODEL-COMPAT-20260909.md): harsher wording is not shown to be more effective and may increase idle spinning; the pressure should be followed by an action and an acceptance check.
 - That is why levels 1 and 2 come first. They also give the worker something to act on.

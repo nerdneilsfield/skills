@@ -20,6 +20,7 @@ Constraints
 Done when
 - {U: rewrite of the acceptance behaviors the user gave, one per line}
 - Each behavior above is covered by a test or by a command whose output shows it.
+- Blocked: if the done condition cannot be met without a product decision, stop and put the question at the top of your report.
 
 Verify with
 - {F: test, build, and lint commands and the file they came from}   {W: otherwise find them in AGENTS.md, README, or CI config}

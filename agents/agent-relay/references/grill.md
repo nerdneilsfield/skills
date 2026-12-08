@@ -24,3 +24,11 @@ Each option must come from the user's words, the template, or the repo. No optio
 ## After 3 rounds, or on "stop asking"
 
 For each slot still empty: if the repo can partly answer it, mark `{W}` and say so in the intent sentence ("Done when is left to the worker to define and state"). If only the user can answer it, report it as blocking and do not send.
+
+## Boundary with Assumptions (correctable)
+
+Asking the user a grill question: still no recommended answer. Offering one would put the relay's idea in front of the user's decision.
+
+Assumptions (correctable): the relay's reading of an ambiguity that is reversible and taken by convention, listed separately in the intent confirmation so the user can correct it before sending. It is not a question and carries no recommendation.
+
+Which one applies: if the item is a decision that belongs to the user (intent, scope, preference, a done condition the user would own), use grill. If it is a reversible detail that the user can simply correct on seeing it, list it as an assumption.

@@ -14,11 +14,13 @@ Context
 Constraints
 - {U: anything the user said to keep, drop, or avoid}
 - Everything in the original task still applies unless a line above overrides it.
+- Restate here the original task's most important constraints, copied as they were sent: {F: the constraint lines from the sent task, verbatim}
 - Authority: {U: commit or push permission, only if the user gave it}. Otherwise do not commit or push.
 - Do not redo work that was correct.
 
 Done when
 - {U: rewrite of the condition the user gave}   {F: otherwise the original task's done condition}
+- Restate the original task's done condition as it was sent, unless the line above replaces it: {F: the done condition from the sent task, verbatim}
 
 Verify with
 - {F: the original task's verify command}   {W: otherwise find it in AGENTS.md, README, or CI config}
@@ -33,3 +35,7 @@ If something this prompt depends on is missing and the repo cannot answer it, ta
 ## Limit
 
 This is the second correction on the same point at most. If a second correction did not land, do not send a third. Write a fresh prompt from the template that matches the task, put in what was learned as `{F}` facts, and tell the user you restarted it.
+
+## Why restate
+
+Long sessions are compacted, and the research notes (§7.2) cite a community article reporting that scope-exclusion constraints are among what gets lost (the figure there is about 36.8%, from a search summary and not checked). Repeating the key constraints and the done condition, copied from the task that was sent, puts them back in front of the worker. Copy them exactly as sent: they are already an engineering rewrite, so do not rewrite them again.

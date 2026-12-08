@@ -20,6 +20,7 @@ Constraints
 Done when
 - {U: rewrite of the acceptance condition the user gave}
 - The reproduction no longer fails, and a test that fails before the fix and passes after it covers the bug.
+- Blocked: if the done condition cannot be met without a product decision, stop and put the question at the top of your report.
 
 Verify with
 - {F: test command and the file it came from}   {W: otherwise find the command in AGENTS.md, README, or CI config}

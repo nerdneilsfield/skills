@@ -29,3 +29,7 @@ Signs: the user asks what to do, lists possibilities without choosing, or says t
 ## Deciding for the user
 
 Only when the user explicitly says "you decide" (or equivalent) may you choose. Say what you chose and why in the intent confirmation sentence. Do not treat silence, "ok", or a vague answer as that permission.
+
+## Assumptions (correctable)
+
+When you rewrite the user's words and an ambiguity remains that the repo can settle or that is reversible, write your reading as an item in "Assumptions (correctable)" and show it to the user with the intent confirmation. Do not put it in the instruction itself. This is different from grill: a grill question asks the user and gives no recommended answer, while an assumption states a reading the user can correct. Decisions that belong to the user still go through grill (`references/grill.md`).

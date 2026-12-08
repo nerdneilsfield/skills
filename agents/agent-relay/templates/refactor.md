@@ -19,6 +19,7 @@ Constraints
 Done when
 - {U: rewrite of the end state the user gave}
 - The checks below pass after the change exactly as they did before it.
+- Blocked: if the done condition cannot be met without a product decision, stop and put the question at the top of your report.
 
 Verify with
 - {F: test, build, and lint commands and the file they came from}   {W: otherwise find them in AGENTS.md, README, or CI config}
