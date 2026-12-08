@@ -8,7 +8,7 @@ Implement the UI so that it matches the prototype 1:1: {U: rewrite of what the u
 
 Context
 - Prototype (the only design source): {F: path of the prototype file(s) or screenshot(s), confirmed to exist}
-  Attach the image(s) to this message if the worker accepts images.
+  Prototype image(s): <absolute path inside the checkout>. Open each with your image viewer tool (Codex: view_image) before you start and again before you report.
 - Prototype source (if the prototype is code, e.g. HTML from another tool): {F: path}
 - States covered by the prototype: {U: rewrite of the states the user named}   {W: list the states the prototype shows and the states it does not show (hover, empty, error, mobile)}
 - Where the UI lives: {F: file paths confirmed to exist}
@@ -41,4 +41,4 @@ If unsure
 If a design detail is unclear in the prototype, do not fill it in yourself. Add it to the fidelity list as an open deviation with the question. For engineering details that do not change the look, take the smallest reversible assumption, list it under Assumptions, and continue.
 ```
 
-Sources (research notes §5 and §9.2): OpenAI's `frontend-app-builder` skill for "No creative liberties", the fidelity ledger, and "Functional QA does not count as fidelity QA"; the official Codex frontend use case for Playwright comparison; the r/codex overlay-image technique (2026-09-16). Whether a host can attach images when it sends the prompt has not been checked.
+Sources (research notes §5 and §9.2): OpenAI's `frontend-app-builder` skill for "No creative liberties", the fidelity ledger, and "Functional QA does not count as fidelity QA"; the official Codex frontend use case for Playwright comparison; the r/codex overlay-image technique (2026-09-16). Attaching the image depends on the host: Paseo has `paseo run --image <path>` / `paseo send <id> --image <path>`, and may be sent on the same message as the prompt; Orca and herdr send text only, so the path in the prompt is the route for them. Details in `references/hosts.md`.
